@@ -30,7 +30,7 @@ endif ()
 # mbedtls/library/CMakeLists.txt files, so that we can compile with the same warnings.
 
 set(MBEDTLS_COMPILE_OPTS
-    -W -Wdeclaration-after-statement -Wwrite-strings -Wshadow
+    -W -Wwrite-strings -Wshadow
     # Disable conversion warnings inherited from OE.
     -Wno-sign-conversion -Wno-conversion)
 

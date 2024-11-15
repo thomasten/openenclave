@@ -80,7 +80,12 @@ if (NOT CODE_COVERAGE)
       # TODO: We really should specify this only on the `oecore` target;
       # however, the third-party Mbed TLS build needs it too, so we have
       # to keep this here for now.
-      add_compile_options(${OE_SPECTRE_MITIGATION_FLAGS})
+      if (CMAKE_C_COMPILER MATCHES clang-14 AND CMAKE_BUILD_TYPE STREQUAL Debug)
+        # -x86-speculative-load-hardening produces broken binaries if no optimization level is enabled
+        message(WARNING "Spectre 1 mitigation disabled for Debug build")
+      else ()
+        add_compile_options(${OE_SPECTRE_MITIGATION_FLAGS})
+      endif ()
     else ()
       message(WARNING "Spectre 1 mitigation NOT supported.")
     endif ()
